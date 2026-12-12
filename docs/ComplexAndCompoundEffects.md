@@ -1,91 +1,21 @@
-# Effect concepts and types
-Pyromancer is structured to make effects modular, simple and composable
+# Complex and Compound Effects
+Effects in Pyromancer are designed to be composited and combined to add more variety and complexity
 
-## What is an effect? 
-In Pyromancer a primitive effect is a set of particles that are spawned together from one config instance. As Pyromancer
-is designed for modularity and composability, primitive effects are relatively simple but can be
-composited over one another to create more complex effects. Despite being relatively simple,
-they can still be configured into well into the millions of visually distinct forms on their own. Here are the main
-parameters that can be configured for a single primitive effect. These can all be viewed in practice in the demo level
-shipped with the plugin.
-
-## Basic simulation parameters:
-Things like lifetime, particle count, sprite size, velocity, etc. These are all pretty self-explanatory.
-
-### Shapes:
-Pyromancer recognizes 4 distinct shapes:
-
-- A peony 
-
-![Peony](assets/Shapes/Peony.png)
-
-- A Burst
-
-![Burst](assets/Shapes/Burst.png)
-
-- A Ring
-
-![Ring](assets/Shapes/Ring.png)
-
-- A Cone
-
-![Cone](assets/Shapes/Cone.png)
-
-But depending on the both the basic parameters and the shape's own configuration, there are actually around a dozen
-distinct shapes that can be created from these 4.
+## Complex effects
+You will likely have noticed that most functions in Pyromancer accept an array of effect configs, rather than
+a single config. Such functions treat the array as a single complex effect made by spawning multiple primitive 
+effects together.
 
 
-### Clustering
-Any effect can have particle clustering added, causing particles to be grouped up into clusters. The spacing within 
-a cluster can also be configured:
+## Compound effects
+Pyromancer also allows spawning effect from particles in another effect. The primary use for this is creating
+firework shells, where the shell effect spawns the actual firework at the end of its lifetime.
 
-![ClusterPeony](assets/Clusters/ClusterPeony.png) ![ClusterCone](assets/Clusters/ClusterCone.png)
+However, this can also be used to create shell-of-shells effects where every particle in a firework shell can 
+spawn one or more child effects. This can even be done multiple times for a single effect, recursively over 
+multiple layers of child effects, from the start of the particle's lifetime or from the end, or all of the above
+combined. Pyromancer has helper functions and nodes for this: 
 
-### Colors
-In addition to the base color, any effect can have a secondary color added. In addition to that, it can be configured
-with a color lerp function. The color lerp has its own series of parameters and can be set up into:
-- A color flash
-- A color change
-- Changing to a color and back multiple times
-- A color strobe effect
-- A wave of color passing across the effect
-- A custom-configured change
-These can be added with helper functions/nodes such as AddColorFlash, AddColorChange, etc.
-
-### Trails
-There are three basic trail types, which can also be added to any primitive effect:
-- No trail reference
-
-![NoTrail](assets/Trails/NoTrail.png)
-
-- A willow trail
-
-![Willow](assets/Trails/WillowTrail.png)
-
-- A crackle trail
-
-![Crackle](assets/Trails/CrackleTrail.png)
-
-- A smoke trail
-
-![Smoke](assets/Trails/SmokeTrail.png)
-
-### Movement
-Any effect can also have a movement config. This can effect either the movement of the particles, or the movement
-of the trail or both. Custom movement can be configured, but there are a few presets as well:
-
-- Fish movement - doesn't move the sprites themselves, but makes a wavy trail to create the illusion of movement
-
-![Fish](assets/Movement/FishMovement.png)
-
-- Spirals movement - Also doesn't move the sprite, but rotates it to create a trail spiral
-
-![Spirals](assets/Movement/SpiralsMovement.png)
-
-- Bees movement - the sprite move sporadically and randomly like a swarm of bees
-
-![Bees](assets/Movement/BeesMovement.png)
-
-- Wheels movement - sprites tumble and eject their trails to create a chaotic flying-wheel effect
-
-![Wheels](assets/Movement/WheelsMovement.png)
+- [AddSOSConfigs](FunctionsReference.md#addsosconfigs) - allows adding a SOS-burst to particles in an existing effect config,
+- [WrapEffectsWithShell](FunctionsReference.md#wrapeffectswithshell) - allows adding existing burst configs to an existing shell config
+- [CreateShell](FunctionsReference.md#createshell) - allows creating a shell effect and adding existing burst configs to it.

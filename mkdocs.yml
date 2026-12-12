@@ -1,7 +1,18 @@
-site_name: My Docs
+site_name: Pyromancer Fireworks Plugin Documentation
+home: about.md
 nav:
   - About: about.md
   - Getting started with Pyromancer:
     - Basic setup: BasicSetup.md
     - Configuring lighting: ConfiguringLighting.md
+    - Spawning your first effect: SpawningAnEffect.md
+  - Pyromancer concepts and configs:
+      - Effect concepts and types: EffectConceptsAndTypes.md
+      - Complex and compound effects: ComplexAndCompoundEffects.md
+      - System discriminators and batching: SystemDiscriminatorsAndBatching.md
+      - Launchers and patterns: LaunchersAndPatterns.md
+      - Arrays and patterns: ArraysAndPatterns.md
+  - Reference:
+      - Pyromancer configs: PyromancerConfig.md
+      - Functions reference: FunctionsReference.md
 theme: readthedocs
