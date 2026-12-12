@@ -1,5 +1,5 @@
 site_name: Pyromancer Fireworks Plugin Documentation
-home: about.md
+site_url: https://dfined.github.io/PyromancerFireworksDocumentation/
 nav:
   - About: about.md
   - Getting started with Pyromancer:
