@@ -1,0 +1,7 @@
+site_name: My Docs
+nav:
+  - About: about.md
+  - Getting started with Pyromancer:
+    - Basic setup: BasicSetup.md
+    - Configuring lighting: ConfiguringLighting.md
+theme: readthedocs
