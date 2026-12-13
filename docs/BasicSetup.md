@@ -9,6 +9,7 @@ However, to achieve the same visual effects on other maps some configuration may
 
 - Exposure settings and bloom can affect the visual quality of the fireworks. Disabling auto-exposure
  unless you need it, or adding a post-process volume to limit exposure compensation and/or bloom is heavily recommended.
+- Motion blur also deteriorates quality of fine particles like firework sparks. I'd always recommend disabling it anyway, but doubly so for fireworks.
 - The antialiasing method can heavily affect firework effect quality. If something doesn't look as good as it should,
 try switching around the AA method.
 - Pyromancer has its own config section under plugins. Nothing there **requires** manual setup, but if you want to,
