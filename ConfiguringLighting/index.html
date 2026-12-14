@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://dfined.github.io/PyromancerFireworksDocumentation/ConfiguringLighting/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Configuring lighting - Pyromancer Fireworks Plugin Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Configuring lighting";
+        var mkdocs_page_input_path = "ConfiguringLighting.md";
+        var mkdocs_page_url = "/PyromancerFireworksDocumentation/ConfiguringLighting/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Pyromancer Fireworks Plugin Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started with Pyromancer</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../BasicSetup/">Basic setup</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Configuring lighting</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#bucketed-lighting">Bucketed lighting:</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#setup">Setup:</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#per-effect-lighting">Per-effect lighting:</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#setup_1">Setup:</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../SpawningAnEffect/">Spawning your first effect</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Pyromancer concepts and configs</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../EffectConceptsAndTypes/">Effect concepts and types</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ComplexAndCompoundEffects/">Complex and compound effects</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../SystemDiscriminatorsAndBatching/">System discriminators and batching</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../LaunchersAndPatterns/">Launchers and patterns</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ArraysAndPatterns/">Arrays and patterns</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../PyromancerConfig/">Pyromancer configs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../FunctionsReference/">Functions reference</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Pyromancer Fireworks Plugin Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Getting started with Pyromancer</li>
+      <li class="breadcrumb-item active">Configuring lighting</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="deciding-on-lighting">Deciding on lighting:</h1>
+<p>Pyromancer has 2 lighting modes - bucketed and per-effect. Neither, either, or both can be active at the same time.</p>
+<h2 id="bucketed-lighting">Bucketed lighting:</h2>
+<p>Relies on manually placed point lights around the level. Auto-selects the best light for each 
+effect, merging contributions from multiple effects in real time. Highly performant. 
+Enabled by default but requires setting up lights within a PyromancerLightController.</p>
+<p><span style="font-size:18px;"><strong>When to use</strong></span>:<br>
+- When effects are spawned in static locations or light up large enough areas that a slight spatial descrepance is
+not noticeable
+- When effect spawn rates exceed a reasonable number of lights-per-frame</p>
+<h3 id="setup">Setup:</h3>
+<p>Position a PyromancerLightController in the scene. Add point light components to it, configure their radii, falloffs, etc.
+I personally recommend using a large radius, very low intensity, and a low custom falloff exponent (3-4).</p>
+<h2 id="per-effect-lighting">Per-effect lighting:</h2>
+<p>Each effect spawns its own light. Disabled by default. Very detailed, but quickly gets expensive as the effect count grows.
+of the instances. For large instance-counts of the same effect, lights can be configured to only spawn for a specified fraction
+of instances.</p>
+<p><span style="font-size:18px;"><strong>When to use</strong></span>:<br>
+- Small-scale movable launchers (individual effects, handheld launchers)
+- Small one-off hand-triggered effects</p>
+<h3 id="setup_1">Setup:</h3>
+<ul>
+<li>Enable per-effect lighting in the Project settings under Plugins -&gt; Pyromancer -&gt; Enable per-effect lighting</li>
+<li>For each effect that should spawn a light set LightChance to a positive value. This is intentionally 0 everywhere 
+by default, because you should only spawn these as a conscious decision.</li>
+</ul>
+<p>My personal recommendation: don't use per-effect lighting unless you really need to, and you're sure the scene
+looks bad without it. Try bucketed lighting first.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../BasicSetup/" class="btn btn-neutral float-left" title="Basic setup"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../SpawningAnEffect/" class="btn btn-neutral float-right" title="Spawning your first effect">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../BasicSetup/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../SpawningAnEffect/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

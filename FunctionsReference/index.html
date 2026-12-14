@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://dfined.github.io/PyromancerFireworksDocumentation/FunctionsReference/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Functions reference - Pyromancer Fireworks Plugin Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Functions reference";
+        var mkdocs_page_input_path = "FunctionsReference.md";
+        var mkdocs_page_url = "/PyromancerFireworksDocumentation/FunctionsReference/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Pyromancer Fireworks Plugin Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../about/">About</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started with Pyromancer</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../BasicSetup/">Basic setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ConfiguringLighting/">Configuring lighting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../SpawningAnEffect/">Spawning your first effect</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Pyromancer concepts and configs</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../EffectConceptsAndTypes/">Effect concepts and types</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ComplexAndCompoundEffects/">Complex and compound effects</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../SystemDiscriminatorsAndBatching/">System discriminators and batching</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../LaunchersAndPatterns/">Launchers and patterns</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ArraysAndPatterns/">Arrays and patterns</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../PyromancerConfig/">Pyromancer configs</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Functions reference</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#effect-creation-functions">Effect Creation Functions</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#createflare">CreateFlare</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#createpeony">CreatePeony</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#createburst">CreateBurst</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#createcone">CreateCone</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#createring">CreateRing</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#color-functions">Color Functions</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#addsecondcolor">AddSecondColor</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#addcolorchange">AddColorChange</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#addcolorflash">AddColorFlash</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#addcolorwave">AddColorWave</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#addcustomcolorlerp">AddCustomColorLerp</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#addcolorstrobe">AddColorStrobe</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#extra-effect-functions">Extra Effect Functions</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#addcrackle">AddCrackle</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#addclustering">AddClustering</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#shell-of-shells-functions">Shell of Shells Functions</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#addsosconfigs">AddSOSConfigs</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#createshell">CreateShell</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#wrapeffectswithshell">WrapEffectsWithShell</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#wrapeffectwithshell">WrapEffectWithShell</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#movement-functions">Movement Functions</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#addmovementcustom">AddMovementCustom</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#addmovementfish">AddMovementFish</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#addmovementspirals">AddMovementSpirals</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#addmovementbees">AddMovementBees</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#addmovementwheels">AddMovementWheels</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#trail-functions">Trail Functions</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#makewillowtrail">MakeWillowTrail</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#makecrackletrail">MakeCrackleTrail</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#makesmoketrail">MakeSmokeTrail</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#conversion-functions">Conversion Functions</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#conv_pyromancerconfigtoarray">Conv_PyromancerConfigToArray</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#usage-notes">Usage Notes</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#typical-blueprint-c-workflow">Typical Blueprint / C++ workflow</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#key-conventions">Key conventions</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Pyromancer Fireworks Plugin Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Reference</li>
+      <li class="breadcrumb-item active">Functions reference</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="pyromancerfunctionlibrary">PyromancerFunctionLibrary</h1>
+<p><strong>Purpose:</strong> A Blueprint Function Library that provides static, pure functions for programmatically building, modifying, and combining <code>PyromancerEffectConfig</code> structures used to generate fireworks effects.</p>
+<hr />
+<h2 id="effect-creation-functions">Effect Creation Functions</h2>
+<p>These functions build a new <code>FPyromancerEffectConfig</code> from scratch. They are <strong>pure functions returning by value</strong> (<code>FPyromancerEffectConfig</code>), so you can chain them into other <code>Add*</code> functions.</p>
+<hr />
+<h3 id="createflare">CreateFlare</h3>
+<p>Creates a single, long streaking "flare" star effect.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig CreateFlare(
+    float StarSize = 80,
+    float Lifetime = 1.5,
+    float Velocity = 2500,
+    FLinearColor Color = FLinearColor(350, 100, 100, 1),
+    FPyromancerParticleTrailConfig TrailConfig = FPyromancerParticleTrailConfig(),
+    float StarSizeVariance = 0,
+    float LifetimeVariance = 0.2,
+    float VelocityVariance = 50);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StarSize</code></td>
+<td>float</td>
+<td><code>80</code></td>
+<td>Size of the single star sprite.</td>
+</tr>
+<tr>
+<td><code>Lifetime</code></td>
+<td>float</td>
+<td><code>1.5</code></td>
+<td>Base lifetime (seconds) of the star.</td>
+</tr>
+<tr>
+<td><code>Velocity</code></td>
+<td>float</td>
+<td><code>2500</code></td>
+<td>Initial speed of the star (uu/s).</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td>FLinearColor</td>
+<td><code>(350, 100, 100, 1)</code></td>
+<td>Color of the star.</td>
+</tr>
+<tr>
+<td><code>TrailConfig</code></td>
+<td>FPyromancerParticleTrailConfig</td>
+<td>default</td>
+<td>Particle trail attached to the star.</td>
+</tr>
+<tr>
+<td><code>StarSizeVariance</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Random variance applied to star size.</td>
+</tr>
+<tr>
+<td><code>LifetimeVariance</code></td>
+<td>float</td>
+<td><code>0.2</code></td>
+<td>Random variance applied to lifetime.</td>
+</tr>
+<tr>
+<td><code>VelocityVariance</code></td>
+<td>float</td>
+<td><code>50</code></td>
+<td>Random variance applied to velocity.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "StarSizeVariance, LifetimeVariance, VelocityVariance"</code></p>
+<hr />
+<h3 id="createpeony">CreatePeony</h3>
+<p>Creates a classic spherical "peony" burst — many stars covering a sphere in a uniform pattern.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig CreatePeony(
+    int StarsCount = 60,
+    float StarSize = 40,
+    float Lifetime = 1.5,
+    float Velocity = 1500,
+    FLinearColor Color = FLinearColor(350, 100, 100, 1),
+    FPyromancerParticleTrailConfig TrailConfig = FPyromancerParticleTrailConfig(),
+    float StarSizeVariance = 0,
+    float LifetimeVariance = 0.2,
+    float VelocityVariance = 50.0f);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StarsCount</code></td>
+<td>int</td>
+<td><code>60</code></td>
+<td>Number of stars in the peony.</td>
+</tr>
+<tr>
+<td><code>StarSize</code></td>
+<td>float</td>
+<td><code>40</code></td>
+<td>Size of each star sprite.</td>
+</tr>
+<tr>
+<td><code>Lifetime</code></td>
+<td>float</td>
+<td><code>1.5</code></td>
+<td>Base lifetime (seconds) of the stars.</td>
+</tr>
+<tr>
+<td><code>Velocity</code></td>
+<td>float</td>
+<td><code>1500</code></td>
+<td>Initial outward speed of the stars (uu/s).</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td>FLinearColor</td>
+<td><code>(350, 100, 100, 1)</code></td>
+<td>Color of the stars.</td>
+</tr>
+<tr>
+<td><code>TrailConfig</code></td>
+<td>FPyromancerParticleTrailConfig</td>
+<td>default</td>
+<td>Particle trail attached to each star.</td>
+</tr>
+<tr>
+<td><code>StarSizeVariance</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Random variance applied to star size.</td>
+</tr>
+<tr>
+<td><code>LifetimeVariance</code></td>
+<td>float</td>
+<td><code>0.2</code></td>
+<td>Random variance applied to lifetime.</td>
+</tr>
+<tr>
+<td><code>VelocityVariance</code></td>
+<td>float</td>
+<td><code>50.0</code></td>
+<td>Random variance applied to velocity.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "StarSizeVariance, LifetimeVariance, VelocityVariance"</code></p>
+<hr />
+<h3 id="createburst">CreateBurst</h3>
+<p>Creates a 'burst' - a spherical effect with a non-uniform star distribution.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig CreateBurst(
+    int StarsCount = 30,
+    float StarSize = 40,
+    float Lifetime = 1.0,
+    FLinearColor Color = FLinearColor(350, 100, 100, 1),
+    float Velocity = 1500,
+    float VelocityVariance = 700.0f,
+    FPyromancerParticleTrailConfig TrailConfig = FPyromancerParticleTrailConfig(),
+    float StarSizeVariance = 0,
+    float LifetimeVariance = 0.2);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StarsCount</code></td>
+<td>int</td>
+<td><code>30</code></td>
+<td>Number of stars in the burst.</td>
+</tr>
+<tr>
+<td><code>StarSize</code></td>
+<td>float</td>
+<td><code>40</code></td>
+<td>Size of each star sprite.</td>
+</tr>
+<tr>
+<td><code>Lifetime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Base lifetime (seconds) of the stars.</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td>FLinearColor</td>
+<td><code>(350, 100, 100, 1)</code></td>
+<td>Color of the stars.</td>
+</tr>
+<tr>
+<td><code>Velocity</code></td>
+<td>float</td>
+<td><code>1500</code></td>
+<td>Initial outward speed of the stars (uu/s).</td>
+</tr>
+<tr>
+<td><code>VelocityVariance</code></td>
+<td>float</td>
+<td><code>700.0</code></td>
+<td>Random variance applied to velocity (large by default for an uneven look).</td>
+</tr>
+<tr>
+<td><code>TrailConfig</code></td>
+<td>FPyromancerParticleTrailConfig</td>
+<td>default</td>
+<td>Particle trail attached to each star.</td>
+</tr>
+<tr>
+<td><code>StarSizeVariance</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Random variance applied to star size.</td>
+</tr>
+<tr>
+<td><code>LifetimeVariance</code></td>
+<td>float</td>
+<td><code>0.2</code></td>
+<td>Random variance applied to lifetime.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "StarSizeVariance, LifetimeVariance"</code></p>
+<hr />
+<h3 id="createcone">CreateCone</h3>
+<p>Creates a cone-shaped effect with a variety of parameters.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig CreateCone(
+    int StarsCount = 25,
+    float StarSize = 40,
+    float Lifetime = 1.5,
+    float ConeAngleDegrees = 20,
+    bool IsConeUniform = true,
+    bool IsConeBiDirectional = false,
+    FLinearColor Color = FLinearColor(350, 100, 100, 1),
+    float Velocity = 1500,
+    FPyromancerParticleTrailConfig TrailConfig = FPyromancerParticleTrailConfig(),
+    float StarSizeVariance = 0,
+    float LifetimeVariance = 0.2,
+    float VelocityVariance = 1000.0f,
+    float ConeAngleVariance = 0);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StarsCount</code></td>
+<td>int</td>
+<td><code>25</code></td>
+<td>Number of stars in the effect.</td>
+</tr>
+<tr>
+<td><code>StarSize</code></td>
+<td>float</td>
+<td><code>40</code></td>
+<td>Size of each star sprite.</td>
+</tr>
+<tr>
+<td><code>Lifetime</code></td>
+<td>float</td>
+<td><code>1.5</code></td>
+<td>Base lifetime (seconds) of the stars.</td>
+</tr>
+<tr>
+<td><code>ConeAngleDegrees</code></td>
+<td>float</td>
+<td><code>20</code></td>
+<td>Cone angle in degrees.</td>
+</tr>
+<tr>
+<td><code>IsConeUniform</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>If true, stars are uniformely distributed along the circumference of the cone</td>
+</tr>
+<tr>
+<td><code>IsConeBiDirectional</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>Emit stars in both directions of the cone axis or just one.</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td>FLinearColor</td>
+<td><code>(350, 100, 100, 1)</code></td>
+<td>Color of the stars.</td>
+</tr>
+<tr>
+<td><code>Velocity</code></td>
+<td>float</td>
+<td><code>1500</code></td>
+<td>Initial speed of the stars (uu/s).</td>
+</tr>
+<tr>
+<td><code>TrailConfig</code></td>
+<td>FPyromancerParticleTrailConfig</td>
+<td>default</td>
+<td>Particle trail attached to each star.</td>
+</tr>
+<tr>
+<td><code>StarSizeVariance</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Random variance applied to star size.</td>
+</tr>
+<tr>
+<td><code>LifetimeVariance</code></td>
+<td>float</td>
+<td><code>0.2</code></td>
+<td>Random variance applied to lifetime.</td>
+</tr>
+<tr>
+<td><code>VelocityVariance</code></td>
+<td>float</td>
+<td><code>100.0</code></td>
+<td>Random variance applied to velocity.</td>
+</tr>
+<tr>
+<td><code>ConeAngleVariance</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Random variance applied to the cone angle.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "StarSizeVariance, LifetimeVariance, VelocityVariance, ConeAngleVariance"</code></p>
+<hr />
+<h3 id="createring">CreateRing</h3>
+<p>Creates a flat ring-shaped burst of stars.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig CreateRing(
+    int StarsCount = 30,
+    float StarSize = 40,
+    float Lifetime = 1.5,
+    FLinearColor Color = FLinearColor(350, 100, 100, 1),
+    float Velocity = 100,
+    FPyromancerParticleTrailConfig TrailConfig = FPyromancerParticleTrailConfig(),
+    float StarSizeVariance = 0,
+    float LifetimeVariance = 0.2,
+    float VelocityVariance = 50.0f);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StarsCount</code></td>
+<td>int</td>
+<td><code>30</code></td>
+<td>Number of stars in the ring.</td>
+</tr>
+<tr>
+<td><code>StarSize</code></td>
+<td>float</td>
+<td><code>40</code></td>
+<td>Size of each star sprite.</td>
+</tr>
+<tr>
+<td><code>Lifetime</code></td>
+<td>float</td>
+<td><code>1.5</code></td>
+<td>Base lifetime (seconds) of the stars.</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td>FLinearColor</td>
+<td><code>(350, 100, 100, 1)</code></td>
+<td>Color of the stars.</td>
+</tr>
+<tr>
+<td><code>Velocity</code></td>
+<td>float</td>
+<td><code>1500</code></td>
+<td>Initial outward speed of the stars (uu/s).</td>
+</tr>
+<tr>
+<td><code>TrailConfig</code></td>
+<td>FPyromancerParticleTrailConfig</td>
+<td>default</td>
+<td>Particle trail attached to each star.</td>
+</tr>
+<tr>
+<td><code>StarSizeVariance</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Random variance applied to star size.</td>
+</tr>
+<tr>
+<td><code>LifetimeVariance</code></td>
+<td>float</td>
+<td><code>0.2</code></td>
+<td>Random variance applied to lifetime.</td>
+</tr>
+<tr>
+<td><code>VelocityVariance</code></td>
+<td>float</td>
+<td><code>50.0</code></td>
+<td>Random variance applied to velocity.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "StarSizeVariance, LifetimeVariance, VelocityVariance"</code></p>
+<hr />
+<h2 id="color-functions">Color Functions</h2>
+<p>Category: <strong>Pyromancer | Colors</strong>. All of these modify the passed config <strong>in place</strong> (<code>UPARAM(ref)</code>) and return a reference to it for chaining.</p>
+<hr />
+<h3 id="addsecondcolor">AddSecondColor</h3>
+<p>Adds a second color to the effect with primary and secondary colors applied to every other star/cluster.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddSecondColor(
+    UPARAM(ref) FPyromancerEffectConfig&amp; EffectConfig,
+    FLinearColor SecondColor = FLinearColor(100, 100, 350, 1));
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EffectConfig</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>SecondColor</code></td>
+<td>FLinearColor</td>
+<td><code>(100, 100, 350, 1)</code></td>
+<td>The secondary color.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="addcolorchange">AddColorChange</h3>
+<p>Blends the effect's color toward a target color over a time window.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddColorChange(
+    UPARAM(ref) FPyromancerEffectConfig&amp; EffectConfig,
+    FLinearColor TargetColor = FLinearColor(500, 500, 500, 1),
+    float StartTime = 0,
+    float EndTime = 1.0);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EffectConfig</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>TargetColor</code></td>
+<td>FLinearColor</td>
+<td><code>(500, 500, 500, 1)</code></td>
+<td>Color to transition to.</td>
+</tr>
+<tr>
+<td><code>StartTime</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Time (s) when the transition begins.</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Time (s) when the transition completes.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="addcolorflash">AddColorFlash</h3>
+<p>Flashes the effect to a target color and back during a time window.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddColorFlash(
+    UPARAM(ref) FPyromancerEffectConfig&amp; EffectConfig,
+    FLinearColor TargetColor = FLinearColor(500, 500, 500, 1),
+    float StartTime = 0,
+    float EndTime = 1.0,
+    int NumChanges = 1);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EffectConfig</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>TargetColor</code></td>
+<td>FLinearColor</td>
+<td><code>(500, 500, 500, 1)</code></td>
+<td>Color the effect flashes to.</td>
+</tr>
+<tr>
+<td><code>StartTime</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Time (s) when the flash starts.</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Time (s) when the flash ends.</td>
+</tr>
+<tr>
+<td><code>NumChanges</code></td>
+<td>int</td>
+<td><code>1</code></td>
+<td>Number of times to change to the target color and back.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="addcolorwave">AddColorWave</h3>
+<p>Sends a wave of the target color through the effect over time.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddColorWave(
+    UPARAM(ref) FPyromancerEffectConfig&amp; EffectConfig,
+    FLinearColor TargetColor = FLinearColor(500, 500, 500, 1),
+    float StartTime = 0,
+    float EndTime = 1,
+    float WaveThickness = 0.35);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EffectConfig</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>TargetColor</code></td>
+<td>FLinearColor</td>
+<td><code>(500, 500, 500, 1)</code></td>
+<td>Color of the wave.</td>
+</tr>
+<tr>
+<td><code>StartTime</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Time (s) when the wave starts.</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td>float</td>
+<td><code>1</code></td>
+<td>Time (s) when the wave ends.</td>
+</tr>
+<tr>
+<td><code>WaveThickness</code></td>
+<td>float</td>
+<td><code>0.35</code></td>
+<td>Thickness of the wave band as a share of the star count.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<hr />
+<h3 id="addcustomcolorlerp">AddCustomColorLerp</h3>
+<p>Manually set all the color lerp parameters</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddCustomColorLerp(
+    FPyromancerEffectConfig&amp; EffectConfig, 
+    FLinearColor TargetColor, 
+    float StartTime, 
+    float EndTime, 
+    int LerpWavelength, 
+    float LerpFrequency, 
+    float LerpDutyCycle, 
+    float LerpColorChangeSpeed
+)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EffectConfig</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td></td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>TargetColor</code></td>
+<td>FLinearColor</td>
+<td></td>
+<td>Color of the change.</td>
+</tr>
+<tr>
+<td><code>StartTime</code></td>
+<td>float</td>
+<td></td>
+<td>Time (s) when the wave starts.</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td>float</td>
+<td></td>
+<td>Time (s) when the wave ends.</td>
+</tr>
+<tr>
+<td><code>LerpWavelength</code></td>
+<td>int</td>
+<td></td>
+<td>Number of stars equal to one phase of the wave</td>
+</tr>
+<tr>
+<td><code>LerpFrequency</code></td>
+<td>float</td>
+<td></td>
+<td>How many full color changes happen (i.e. 1 means change to target, to means change to target and back and so on)</td>
+</tr>
+<tr>
+<td><code>LerpDutyCycle</code></td>
+<td>float</td>
+<td></td>
+<td>What share of the time is spent in the source or the target state</td>
+</tr>
+<tr>
+<td><code>LerpColorChangeSpeed</code></td>
+<td>float</td>
+<td></td>
+<td>Speed of the color change transition</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="addcolorstrobe">AddColorStrobe</h3>
+<p>Makes the effect strobe between its color and the target color.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddColorStrobe(
+    UPARAM(ref) FPyromancerEffectConfig&amp; EffectConfig,
+    FLinearColor TargetColor = FLinearColor(3000, 3000, 3000, 1),
+    float StartTime = 0,
+    float EndTime = 1.0,
+    float StrobeSpeed = 1.0,
+    bool Offset = false);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EffectConfig</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>TargetColor</code></td>
+<td>FLinearColor</td>
+<td><code>(3000, 3000, 3000, 1)</code></td>
+<td>Color strobed to.</td>
+</tr>
+<tr>
+<td><code>StartTime</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Time (s) when strobing starts.</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Time (s) when strobing ends.</td>
+</tr>
+<tr>
+<td><code>StrobeSpeed</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Speed of the strobe flashes.</td>
+</tr>
+<tr>
+<td><code>Offset</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>Offset the strobe phase per-star if true.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="extra-effect-functions">Extra Effect Functions</h2>
+<hr />
+<h3 id="addcrackle">AddCrackle</h3>
+<p>Adds a crackling effect in an area around the base effect.</p>
+<p>Category: <strong>Pyromancer</strong></p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddCrackle(
+    UPARAM(ref) FPyromancerEffectConfig&amp; Config,
+    float Delay = 1.0,
+    float Duration = 0.5,
+    float Radius = 500,
+    int Intensity = 250,
+    float BurstScale = 7,
+    FLinearColor Color = FLinearColor(200, 170, 100, 1),
+    EPyromancerExtendedSoundType Sound = EPyromancerExtendedSoundType::CRACKLE_MEDIUM,
+    float SoundVolume = 1.0);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Config</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>Delay</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Delay (s) before crackling begins.</td>
+</tr>
+<tr>
+<td><code>Duration</code></td>
+<td>float</td>
+<td><code>0.5</code></td>
+<td>Duration (s) of the crackle.</td>
+</tr>
+<tr>
+<td><code>Radius</code></td>
+<td>float</td>
+<td><code>500</code></td>
+<td>Radius (uu) of the crackle area.</td>
+</tr>
+<tr>
+<td><code>Intensity</code></td>
+<td>int</td>
+<td><code>250</code></td>
+<td>Number/intensity of crackle particles.</td>
+</tr>
+<tr>
+<td><code>BurstScale</code></td>
+<td>float</td>
+<td><code>7</code></td>
+<td>Scale of the invididual crackle micro-bursts.</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td>FLinearColor</td>
+<td><code>(200, 170, 100, 1)</code></td>
+<td>Color of the crackle sparks.</td>
+</tr>
+<tr>
+<td><code>Sound</code></td>
+<td>EPyromancerExtendedSoundType</td>
+<td><code>CRACKLE_MEDIUM</code></td>
+<td>Sound played during the crackle.</td>
+</tr>
+<tr>
+<td><code>SoundVolume</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Volume multiplier for the sound.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="addclustering">AddClustering</h3>
+<p>Groups stars into clusters with a configurable in-cluster spread. Each cluster behaves as a single star in an effect with
+a lower spawn count.</p>
+<p>Category: <strong>Pyromancer</strong></p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddClustering(
+    UPARAM(ref) FPyromancerEffectConfig&amp; EffectConfig,
+    int ClusterSize = 5,
+    float ClusterSpread = 0.5);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EffectConfig</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>ClusterSize</code></td>
+<td>int</td>
+<td><code>5</code></td>
+<td>Number of stars per cluster.</td>
+</tr>
+<tr>
+<td><code>ClusterSpread</code></td>
+<td>float</td>
+<td><code>0.5</code></td>
+<td>Spread radius between clustered stars.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="shell-of-shells-functions">Shell of Shells Functions</h2>
+<p>Category: <strong>Pyromancer | Shell Of Shells</strong>. These functions allow spawning child effects from each star in a parent effect.</p>
+<hr />
+<h3 id="addsosconfigs">AddSOSConfigs</h3>
+<p>Adds a config to spawn child effects from the parent config, with timing, orientation, and light/sound behavior.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddSOSConfigs(
+    UObject* WorldContextObject,
+    UPARAM(ref) FPyromancerEffectConfig&amp; Config,
+    float Delay,
+    float DelayVariance,
+    bool FromEnd,
+    UPARAM(ref) TArray&lt;FPyromancerEffectConfig&gt;&amp; Effects,
+    EPyromancerOrientationType Orientation,
+    FVector CustomForwardVector,
+    EPyromancerInstantSoundType SoundType,
+    float SoundVolumeMultiplier,
+    float FlashIntensity,
+    float LightChance,
+    float LightBrightness);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WorldContextObject</code></td>
+<td>UObject*</td>
+<td>Context object (defaults to self in Blueprint).</td>
+</tr>
+<tr>
+<td><code>Config</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>The shell config to append to (by reference).</td>
+</tr>
+<tr>
+<td><code>Delay</code></td>
+<td>float</td>
+<td>Delay (s) before the child effect fires.</td>
+</tr>
+<tr>
+<td><code>DelayVariance</code></td>
+<td>float</td>
+<td>Random variance added to the delay.</td>
+</tr>
+<tr>
+<td><code>FromEnd</code></td>
+<td>bool</td>
+<td>If true, delays count backwards from the end of each star's lifetime.</td>
+</tr>
+<tr>
+<td><code>Effects</code></td>
+<td>TArray<FPyromancerEffectConfig>&amp;</td>
+<td>Array of child-effects to add. These are overlayed (spawned at the same time and location)</td>
+</tr>
+<tr>
+<td><code>Orientation</code></td>
+<td>EPyromancerOrientationType</td>
+<td>How child-effects are oriented. Either RANDOM, VELOCITY_ALIGNED or CUSTOM</td>
+</tr>
+<tr>
+<td><code>CustomForwardVector</code></td>
+<td>FVector</td>
+<td>Custom forward direction to use with CUSTOM orientation value.</td>
+</tr>
+<tr>
+<td><code>SoundType</code></td>
+<td>EPyromancerInstantSoundType</td>
+<td>Sound played when the child-effects fire.</td>
+</tr>
+<tr>
+<td><code>SoundVolumeMultiplier</code></td>
+<td>float</td>
+<td>Volume multiplier for the sound.</td>
+</tr>
+<tr>
+<td><code>FlashIntensity</code></td>
+<td>float</td>
+<td>Intensity of the light flash.</td>
+</tr>
+<tr>
+<td><code>LightChance</code></td>
+<td>float</td>
+<td>Probability that a light is spawned for each of the effects if using per-effect lighting.</td>
+</tr>
+<tr>
+<td><code>LightBrightness</code></td>
+<td>float</td>
+<td>Brightness of spawned lights (both per-effect and bucketed).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>DefaultToSelf = "WorldContextObject"</code></p>
+<hr />
+<h3 id="createshell">CreateShell</h3>
+<p>Creates a simple flare-like shell and wraps provided configs with it.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig CreateShell(
+    UObject* WorldContextObject,
+    UPARAM(ref) TArray&lt;FPyromancerEffectConfig&gt;&amp; EffectConfigs,
+    EPyromancerOrientationType Orientation,
+    EPyromancerInstantSoundType SoundType,
+    float FlashIntensity,
+    float LightBrightness,
+    FLinearColor Color,
+    float SpriteSize,
+    float Velocity,
+    float Lifetime,
+    FPyromancerParticleTrailConfig TrailConfig = FPyromancerParticleTrailConfig(),
+    float VelocityVariance = 0,
+    float LifetimeVariance = 0,
+    FVector CustomForwardVector = FVector(0, 0, 1),
+    float LightChance = 0,
+    float SoundVolumeMultiplier = 1);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WorldContextObject</code></td>
+<td>UObject*</td>
+<td>—</td>
+<td>Context object (defaults to self).</td>
+</tr>
+<tr>
+<td><code>EffectConfigs</code></td>
+<td>TArray<FPyromancerEffectConfig>&amp;</td>
+<td>—</td>
+<td>Array of child-effect configs in the shell.</td>
+</tr>
+<tr>
+<td><code>Orientation</code></td>
+<td>EPyromancerOrientationType</td>
+<td>—</td>
+<td>How the child-effects are oriented. Either RANDOM, VELOCITY_ALIGNED or CUSTOM</td>
+</tr>
+<tr>
+<td><code>SoundType</code></td>
+<td>EPyromancerInstantSoundType</td>
+<td>—</td>
+<td>Sound played on shell burst.</td>
+</tr>
+<tr>
+<td><code>FlashIntensity</code></td>
+<td>float</td>
+<td>—</td>
+<td>Intensity of the shell's light flash.</td>
+</tr>
+<tr>
+<td><code>LightBrightness</code></td>
+<td>float</td>
+<td>—</td>
+<td>Brightness of spawned lights (both per-effect and bucketed).</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td>FLinearColor</td>
+<td>—</td>
+<td>Color of the shell's stars.</td>
+</tr>
+<tr>
+<td><code>SpriteSize</code></td>
+<td>float</td>
+<td>—</td>
+<td>Size of the shell's star sprites.</td>
+</tr>
+<tr>
+<td><code>Velocity</code></td>
+<td>float</td>
+<td>—</td>
+<td>Launch/travel velocity of the shell (uu/s).</td>
+</tr>
+<tr>
+<td><code>Lifetime</code></td>
+<td>float</td>
+<td>—</td>
+<td>Lifetime (s) of the shell.</td>
+</tr>
+<tr>
+<td><code>TrailConfig</code></td>
+<td>FPyromancerParticleTrailConfig</td>
+<td>default</td>
+<td>Trail attached to the shell.</td>
+</tr>
+<tr>
+<td><code>VelocityVariance</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Random variance applied to velocity.</td>
+</tr>
+<tr>
+<td><code>LifetimeVariance</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Random variance applied to lifetime.</td>
+</tr>
+<tr>
+<td><code>CustomForwardVector</code></td>
+<td>FVector</td>
+<td><code>(0, 0, 1)</code></td>
+<td>Custom forward direction if using CUSTOM orientation.</td>
+</tr>
+<tr>
+<td><code>LightChance</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Chance (0–1) of spawning a light if using per-effect lighting.</td>
+</tr>
+<tr>
+<td><code>SoundVolumeMultiplier</code></td>
+<td>float</td>
+<td><code>1</code></td>
+<td>Volume multiplier for the burst sound.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong>
+<code>AdvancedDisplay = "VelocityVariance, LifetimeVariance, CustomForwardVector, LightChance, SoundVolumeMultiplier"</code>, <code>DefaultToSelf = "WorldContextObject"</code></p>
+<hr />
+<h3 id="wrapeffectswithshell">WrapEffectsWithShell</h3>
+<p>Wraps existing effect configs with an existing shell config.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; WrapEffectsWithShell(
+    UObject* WorldContextObject,
+    UPARAM(ref) FPyromancerEffectConfig&amp; Shell,
+    UPARAM(ref) TArray&lt;FPyromancerEffectConfig&gt;&amp; EffectConfigs,
+    EPyromancerOrientationType Orientation,
+    EPyromancerInstantSoundType SoundType,
+    float FlashIntensity,
+    float LightBrightness,
+    FVector CustomForwardVector = FVector(0, 0, 1),
+    float LightChance = 0,
+    float SoundVolumeMultiplier = 1);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WorldContextObject</code></td>
+<td>UObject*</td>
+<td>—</td>
+<td>Context object (defaults to self).</td>
+</tr>
+<tr>
+<td><code>Shell</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The shell config to wrap into (by reference).</td>
+</tr>
+<tr>
+<td><code>EffectConfigs</code></td>
+<td>TArray<FPyromancerEffectConfig>&amp;</td>
+<td>—</td>
+<td>Array of effects to wrap.</td>
+</tr>
+<tr>
+<td><code>Orientation</code></td>
+<td>EPyromancerOrientationType</td>
+<td>—</td>
+<td>Orientation of the wrapped effects. Either RANDOM, VELOCITY_ALIGNED or CUSTOM.</td>
+</tr>
+<tr>
+<td><code>SoundType</code></td>
+<td>EPyromancerInstantSoundType</td>
+<td>—</td>
+<td>Sound type on burst.</td>
+</tr>
+<tr>
+<td><code>FlashIntensity</code></td>
+<td>float</td>
+<td>—</td>
+<td>Intensity of the flash on burst.</td>
+</tr>
+<tr>
+<td><code>LightBrightness</code></td>
+<td>float</td>
+<td>—</td>
+<td>Brightness of lights (both per-effect and bucketed).</td>
+</tr>
+<tr>
+<td><code>CustomForwardVector</code></td>
+<td>FVector</td>
+<td><code>(0, 0, 1)</code></td>
+<td>Custom forward direction if using CUSTOM orientation.</td>
+</tr>
+<tr>
+<td><code>LightChance</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Chance of spawning a light if per-effect configs are enabled.</td>
+</tr>
+<tr>
+<td><code>SoundVolumeMultiplier</code></td>
+<td>float</td>
+<td><code>1</code></td>
+<td>Sound volume multiplier.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "CustomForwardVector, LightChance, SoundVolumeMultiplier"</code>, <code>DefaultToSelf = "WorldContextObject"</code></p>
+<hr />
+<h3 id="wrapeffectwithshell">WrapEffectWithShell</h3>
+<p>Legacy compatibility version of <a href="#WrapEffectsWithShell">WrapEffectsWithShell</a>.
+Exactly the same but with a single effect config instead of an array.</p>
+<hr />
+<h2 id="movement-functions">Movement Functions</h2>
+<p>Category: <strong>Pyromancer | Movement</strong>. These add movement behaviors (wobble, spirals, rotation, thrust) to an existing effect. All accept a <code>StartTime</code>/<code>EndTime</code> window; a negative <code>EndTime</code> (default <code>-1</code>) means the movement runs until the effect ends.</p>
+<hr />
+<h3 id="addmovementcustom">AddMovementCustom</h3>
+<p>Adds a fully configurable custom movement behavior.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig AddMovementCustom(
+    UPARAM(ref) FPyromancerEffectConfig&amp; Effect,
+    float StartTime = 1.0,
+    float EndTime = -1,
+    float WobbleSpeed = 0,
+    float WobbleAmplitude = 0,
+    float RotationSpeed = 0,
+    bool RotationPerpendicular = false,
+    bool TrailEjectionPerpendicular = false,
+    float TrailEjectionSpeed = 150,
+    float ThrustScale = 1000,
+    bool ThrustRandom = false);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Effect</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>StartTime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Time (s) when the movement starts.</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td>float</td>
+<td><code>-1</code></td>
+<td>Time (s) when it ends (<code>-1</code> = until effect ends).</td>
+</tr>
+<tr>
+<td><code>WobbleSpeed</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Speed of the wobble oscillation.</td>
+</tr>
+<tr>
+<td><code>WobbleAmplitude</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Amplitude of the wobble.</td>
+</tr>
+<tr>
+<td><code>RotationSpeed</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Speed of rotation.</td>
+</tr>
+<tr>
+<td><code>RotationPerpendicular</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>Rotate perpendicular to travel direction (around velocity vector if false).</td>
+</tr>
+<tr>
+<td><code>TrailEjectionPerpendicular</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>Eject trail particles perpendicular to travel (along negated velocity vector if false).</td>
+</tr>
+<tr>
+<td><code>TrailEjectionSpeed</code></td>
+<td>float</td>
+<td><code>150</code></td>
+<td>Speed at which trail particles are ejected.</td>
+</tr>
+<tr>
+<td><code>ThrustScale</code></td>
+<td>float</td>
+<td><code>1000</code></td>
+<td>Scale of the thrust force applied to each particle.</td>
+</tr>
+<tr>
+<td><code>ThrustRandom</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>If true, the direction of thrust is random per-particle, if false, its along current velocity.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="addmovementfish">AddMovementFish</h3>
+<p>Adds an undulating "fish swimming" motion to the effect.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddMovementFish(
+    UPARAM(ref) FPyromancerEffectConfig&amp; Effect,
+    float StartTime = 1.0,
+    float EndTime = -1,
+    float WaveSpeed = 20,
+    float WaveAmplitude = 1.5,
+    float TrailEjectionSpeed = 50);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Effect</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>StartTime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Time (s) when the movement starts.</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td>float</td>
+<td><code>-1</code></td>
+<td>Time (s) when it ends (<code>-1</code> = until effect ends).</td>
+</tr>
+<tr>
+<td><code>WaveSpeed</code></td>
+<td>float</td>
+<td><code>20</code></td>
+<td>Speed of the wave motion.</td>
+</tr>
+<tr>
+<td><code>WaveAmplitude</code></td>
+<td>float</td>
+<td><code>1.5</code></td>
+<td>Amplitude of the wave motion.</td>
+</tr>
+<tr>
+<td><code>TrailEjectionSpeed</code></td>
+<td>float</td>
+<td><code>50</code></td>
+<td>Speed at which trail particles are ejected.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="addmovementspirals">AddMovementSpirals</h3>
+<p>Adds a spiraling motion to the effect.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddMovementSpirals(
+    UPARAM(ref) FPyromancerEffectConfig&amp; Effect,
+    float StartTime = 1.0,
+    float EndTime = -1,
+    float SpiralSpeed = 8,
+    float TrailEjectionSpeed = 150);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Effect</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>StartTime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Time (s) when the movement starts.</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td>float</td>
+<td><code>-1</code></td>
+<td>Time (s) when it ends (<code>-1</code> = until effect ends).</td>
+</tr>
+<tr>
+<td><code>SpiralSpeed</code></td>
+<td>float</td>
+<td><code>8</code></td>
+<td>Speed of the spiral.</td>
+</tr>
+<tr>
+<td><code>TrailEjectionSpeed</code></td>
+<td>float</td>
+<td><code>150</code></td>
+<td>Speed trail particles are ejected.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="addmovementbees">AddMovementBees</h3>
+<p>Adds erratic, randomized "swarm of bees"-like movement.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddMovementBees(
+    UPARAM(ref) FPyromancerEffectConfig&amp; Effect,
+    float StartTime = 1.0,
+    float EndTime = -1,
+    float ThrustScale = 2000,
+    float TrailEjectionSpeed = 0,
+    float RotationSpeed = 5,
+    bool ThrustRandom = true);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Effect</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>StartTime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Time (s) when the movement starts.</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td>float</td>
+<td><code>-1</code></td>
+<td>Time (s) when it ends (<code>-1</code> = until effect ends).</td>
+</tr>
+<tr>
+<td><code>ThrustScale</code></td>
+<td>float</td>
+<td><code>2000</code></td>
+<td>Scale of the per-particle thrust force.</td>
+</tr>
+<tr>
+<td><code>TrailEjectionSpeed</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Speed at which trail particles are ejected.</td>
+</tr>
+<tr>
+<td><code>RotationSpeed</code></td>
+<td>float</td>
+<td><code>5</code></td>
+<td>Speed of rotation.</td>
+</tr>
+<tr>
+<td><code>ThrustRandom</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Randomize thrust direction.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "RotationSpeed, ThrustRandom"</code></p>
+<hr />
+<h3 id="addmovementwheels">AddMovementWheels</h3>
+<p>Adds a wheel/spinning motion to the effect along with strong trail ejection.</p>
+<pre><code class="language-cpp">static FPyromancerEffectConfig&amp; AddMovementWheels(
+    UPARAM(ref) FPyromancerEffectConfig&amp; Effect,
+    float StartTime = 1.0,
+    float EndTime = -1,
+    float ThrustScale = 4000,
+    float TrailEjectionSpeed = 500,
+    float RotationSpeed = 15);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Effect</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>—</td>
+<td>The config to modify (by reference).</td>
+</tr>
+<tr>
+<td><code>StartTime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Time (s) when the movement starts.</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td>float</td>
+<td><code>-1</code></td>
+<td>Time (s) when it ends (<code>-1</code> = until effect ends).</td>
+</tr>
+<tr>
+<td><code>ThrustScale</code></td>
+<td>float</td>
+<td><code>4000</code></td>
+<td>Scale of the thrust force.</td>
+</tr>
+<tr>
+<td><code>TrailEjectionSpeed</code></td>
+<td>float</td>
+<td><code>500</code></td>
+<td>Speed at which trail particles are ejected.</td>
+</tr>
+<tr>
+<td><code>RotationSpeed</code></td>
+<td>float</td>
+<td><code>15</code></td>
+<td>Speed of the spinning motion.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "RotationSpeed, ThrustRandom"</code> <em>(note: as declared, this references a <code>ThrustRandom</code> parameter that does not exist in this function's signature)</em></p>
+<hr />
+<h2 id="trail-functions">Trail Functions</h2>
+<p>Category: <strong>Pyromancer | Trails</strong>. These are <strong>pure factory functions</strong> that return a configured <code>FPyromancerParticleTrailConfig</code>, which can then be passed into any <code>Create*</code> function's <code>TrailConfig</code> parameter.</p>
+<hr />
+<h3 id="makewillowtrail">MakeWillowTrail</h3>
+<p>Creates a "willow" trail (long-lived, soft sparks).</p>
+<pre><code class="language-cpp">static FPyromancerParticleTrailConfig MakeWillowTrail(
+    int SpawnRate = 30,
+    FLinearColor Color = FLinearColor(200, 200, 100, 1),
+    float Lifetime = 1.0,
+    float SpriteSize = 4,
+    float Spread = 0.75,
+    float LifetimeVariance = 0.1);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SpawnRate</code></td>
+<td>int</td>
+<td><code>30</code></td>
+<td>Trail particles spawned per second per particle.</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td>FLinearColor</td>
+<td><code>(200, 200, 100, 1)</code></td>
+<td>Color of the trail particles.</td>
+</tr>
+<tr>
+<td><code>Lifetime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Lifetime (s) of trail particles.</td>
+</tr>
+<tr>
+<td><code>SpriteSize</code></td>
+<td>float</td>
+<td><code>4</code></td>
+<td>Size of the trail sprites.</td>
+</tr>
+<tr>
+<td><code>Spread</code></td>
+<td>float</td>
+<td><code>0.75</code></td>
+<td>Spread of trail particle spawning.</td>
+</tr>
+<tr>
+<td><code>LifetimeVariance</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td>Random variance applied to particle lifetime.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "LifetimeVariance"</code></p>
+<hr />
+<h3 id="makecrackletrail">MakeCrackleTrail</h3>
+<p>Creates a crackling trail with fast-spawning, sparky particles.</p>
+<pre><code class="language-cpp">static FPyromancerParticleTrailConfig MakeCrackleTrail(
+    int SpawnRate = 100,
+    FLinearColor Color = FLinearColor(200, 200, 100, 1),
+    float Lifetime = 1.0,
+    float SpriteSize = 12,
+    float Spread = 7,
+    float LifetimeVariance = 0.1);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SpawnRate</code></td>
+<td>int</td>
+<td><code>100</code></td>
+<td>Trail particles spawned per second.</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td>FLinearColor</td>
+<td><code>(200, 200, 100, 1)</code></td>
+<td>Color of the trail particles.</td>
+</tr>
+<tr>
+<td><code>Lifetime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Lifetime (s) of trail particles.</td>
+</tr>
+<tr>
+<td><code>SpriteSize</code></td>
+<td>float</td>
+<td><code>12</code></td>
+<td>Size of the trail sprites.</td>
+</tr>
+<tr>
+<td><code>Spread</code></td>
+<td>float</td>
+<td><code>7</code></td>
+<td>Spread of trail particle spawning.</td>
+</tr>
+<tr>
+<td><code>LifetimeVariance</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td>Random variance applied to particle lifetime.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "LifetimeVariance"</code></p>
+<hr />
+<h3 id="makesmoketrail">MakeSmokeTrail</h3>
+<p>Creates a soft smoke-style (ribbon) trail.</p>
+<pre><code class="language-cpp">static FPyromancerParticleTrailConfig MakeSmokeTrail(
+    int SpawnRate = 20,
+    FLinearColor Color = FLinearColor(1, 1, 1, 0.01),
+    float Lifetime = 1.0,
+    float SpriteSize = 8,
+    float Spread = 7,
+    float LifetimeVariance = 0.1);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SpawnRate</code></td>
+<td>int</td>
+<td><code>20</code></td>
+<td>Trail particles spawned per second.</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td>FLinearColor</td>
+<td><code>(1, 1, 1, 0.01)</code></td>
+<td>Color of the smoke particles (barely visible by default).</td>
+</tr>
+<tr>
+<td><code>Lifetime</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Lifetime (s) of trail particles.</td>
+</tr>
+<tr>
+<td><code>SpriteSize</code></td>
+<td>float</td>
+<td><code>8</code></td>
+<td>Size of the trail sprites.</td>
+</tr>
+<tr>
+<td><code>Spread</code></td>
+<td>float</td>
+<td><code>7</code></td>
+<td>Spread of trail particle spawning.</td>
+</tr>
+<tr>
+<td><code>LifetimeVariance</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td>Random variance applied to particle lifetime.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blueprint metadata:</strong> <code>AdvancedDisplay = "LifetimeVariance"</code></p>
+<hr />
+<h2 id="conversion-functions">Conversion Functions</h2>
+<hr />
+<h3 id="conv_pyromancerconfigtoarray">Conv_PyromancerConfigToArray</h3>
+<p>A Blueprint <strong>auto-cast</strong> helper that wraps a single <code>FPyromancerEffectConfig</code> into an array of configs. Shown in Blueprint as a <code>-&gt;</code> compact node under category <strong>Fireworks | Conversion</strong>.</p>
+<pre><code class="language-cpp">UFUNCTION(BlueprintPure, meta = (DisplayName = &quot;To Firework Provider&quot;, CompactNodeTitle = &quot;-&gt;&quot;, BlueprintAutocast), Category = &quot;Fireworks|Conversion&quot;)
+static TArray&lt;FPyromancerEffectConfig&gt; Conv_PyromancerConfigToArray(const FPyromancerEffectConfig&amp; InConfig);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InConfig</code></td>
+<td>FPyromancerEffectConfig&amp;</td>
+<td>The config to convert.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>TArray&lt;FPyromancerEffectConfig&gt;</code> — an array containing the single input config. Useful for feeding a single effect into functions (like <code>CreateShell</code> / <code>WrapEffectsWithShell</code>) that expect an array of effect configs.</p>
+<hr />
+<h2 id="usage-notes">Usage Notes</h2>
+<h3 id="typical-blueprint-c-workflow">Typical Blueprint / C++ workflow</h3>
+<pre><code class="language-cpp">// 1. Build a base effect with a willow trail
+FPyromancerParticleTrailConfig Trail = UPyromancerFunctionLibrary::MakeWillowTrail();
+FPyromancerEffectConfig Effect = UPyromancerFunctionLibrary::CreatePeony(
+    60, 40.f, 1.5f, 1500.f, FLinearColor(350, 100, 100, 1), Trail);
+
+// 2. Customize it (these modify Effect in place)
+UPyromancerFunctionLibrary::AddSecondColor(Effect, FLinearColor(100, 100, 350, 1));
+UPyromancerFunctionLibrary::AddCrackle(Effect);
+UPyromancerFunctionLibrary::AddMovementSpirals(Effect);
+
+// 3. Wrap multiple effects into a shell
+TArray&lt;FPyromancerEffectConfig&gt; Effects;
+Effects.Add(Effect);
+FPyromancerEffectConfig Shell = UPyromancerFunctionLibrary::CreateShell(
+    WorldContext, Effects, /*Orientation*/ ..., /*SoundType*/ ..., ...);
+</code></pre>
+<h3 id="key-conventions">Key conventions</h3>
+<ul>
+<li><strong><code>Create*</code> functions</strong> return a new config <strong>by value</strong> — assign or chain from them.</li>
+<li><strong><code>Add*</code> functions</strong> take the config <strong>by reference</strong> (<code>UPARAM(ref)</code>) and mutate it in place, returning a reference for chaining.</li>
+<li><strong><code>Make*Trail</code> functions</strong> return a <code>FPyromancerParticleTrailConfig</code> by value, intended to be passed into a <code>Create*</code> function.</li>
+<li><strong>Shell-of-Shells functions</strong> take a <code>WorldContextObject</code> (<code>DefaultToSelf</code> in Blueprint) and require an orientation type and sound type enum.</li>
+<li>Variance parameters (<code>*Variance</code>) add randomized ranges to make effects look more organic.</li>
+<li>HDR color values greater than 1.0 are intentional and drive emissive/bloom appearance.</li>
+</ul>
+<hr />
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../PyromancerConfig/" class="btn btn-neutral float-left" title="Pyromancer configs"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../PyromancerConfig/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
