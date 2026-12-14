@@ -9,3 +9,6 @@ This is the documentation site for the Pyromancer Fireworks UE5 plugin.
 [Key Concepts](EffectConceptsAndTypes.md)
 
 [Reference](FunctionsReference.md)
+
+
+Copyright (c) 2026 DFined. Licensed in accordance with the Fab Standard License terms.

@@ -1,5 +1,7 @@
 # About Pyromancer
 
+![Boom](assets/BigBoom.gif)
+
 ## What is Pyromancer?
 Pyromancer fireworks is an Unreal Engine 5 plugin designed to create semi-realistic firework effects
 using the Niagara particle system engine, geared towards effect modularity, variety, and performance.
